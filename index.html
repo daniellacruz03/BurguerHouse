@@ -984,6 +984,13 @@
                 </div>
             </div>
             <div class="menu-item">
+                <div class="item-info"><span class="item-name">Coca-Cola 1L</span></div>
+                <div class="item-price-wrapper" data-img-src="images/cocacolabotella.webp">
+                    <span class="item-price">$2</span>
+                    <span class="item-ref">REF</span>
+                </div>
+            </div>
+            <div class="menu-item">
                 <div class="item-info"><span class="item-name">Coca-Cola 1.5L</span></div>
                 <div class="item-price-wrapper" data-img-src="images/cocacolabotella.webp">
                     <span class="item-price">$2,5</span>
@@ -1026,7 +1033,7 @@
                 </div>
             </div>
 
-            <!-- PEPSI, JUGOS Y TÉS EN STOCK -->
+            <!-- PEPSI, JUGOS, TÉS Y AGUA EN STOCK -->
             <div class="menu-item">
                 <div class="item-info"><span class="item-name">Lata Pepsi 355 ML</span></div>
                 <div class="item-price-wrapper" data-img-src="images/pepsi1l.webp">
@@ -1085,29 +1092,36 @@
             </div>
             <div class="menu-item">
                 <div class="item-info"><span class="item-name">Té de Limón 1L</span></div>
-                <div class="item-price-wrapper" data-img-src="images/lipton.webp">
+                <div class="item-price-wrapper" data-img-src="images/telimon1l.webp">
                     <span class="item-price">$3</span>
                     <span class="item-ref">REF</span>
                 </div>
             </div>
             <div class="menu-item">
                 <div class="item-info"><span class="item-name">Té de Durazno 1L</span></div>
-                <div class="item-price-wrapper" data-img-src="images/lipton.webp">
+                <div class="item-price-wrapper" data-img-src="images/tedurazno1l.webp">
                     <span class="item-price">$3</span>
                     <span class="item-ref">REF</span>
                 </div>
             </div>
             <div class="menu-item">
                 <div class="item-info"><span class="item-name">Té de Limón 1/2L</span></div>
-                <div class="item-price-wrapper" data-img-src="images/lipton.webp">
+                <div class="item-price-wrapper" data-img-src="images/telimon500ml.webp">
                     <span class="item-price">$2</span>
                     <span class="item-ref">REF</span>
                 </div>
             </div>
             <div class="menu-item">
                 <div class="item-info"><span class="item-name">Té de Durazno 1/2L</span></div>
-                <div class="item-price-wrapper" data-img-src="images/lipton.webp">
+                <div class="item-price-wrapper" data-img-src="images/tedurazno500ml.webp">
                     <span class="item-price">$2</span>
+                    <span class="item-ref">REF</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info"><span class="item-name">Agua Mineral 600ml</span></div>
+                <div class="item-price-wrapper" data-img-src="images/gaseosa.webp">
+                    <span class="item-price">$1</span>
                     <span class="item-ref">REF</span>
                 </div>
             </div>
@@ -1117,13 +1131,6 @@
                 <div class="item-info"><span class="item-name">Lata Frescolita 355 ML</span></div>
                 <div class="item-price-wrapper" data-img-src="images/frescolitalata.webp">
                     <span class="item-price">$1,5</span>
-                    <span class="item-ref">REF</span>
-                </div>
-            </div>
-            <div class="menu-item hidden" style="display: none !important;">
-                <div class="item-info"><span class="item-name">Coca-Cola 1L</span></div>
-                <div class="item-price-wrapper" data-img-src="images/cocacolabotella.webp">
-                    <span class="item-price">$2</span>
                     <span class="item-ref">REF</span>
                 </div>
             </div>
@@ -1187,13 +1194,6 @@
                 <div class="item-info"><span class="item-name">Lipton Limón</span></div>
                 <div class="item-price-wrapper" data-img-src="images/lipton.webp">
                     <span class="item-price">$2,5</span>
-                    <span class="item-ref">REF</span>
-                </div>
-            </div>
-            <div class="menu-item hidden" style="display: none !important;">
-                <div class="item-info"><span class="item-name">Agua 600ml</span></div>
-                <div class="item-price-wrapper" data-img-src="images/gaseosa.webp">
-                    <span class="item-price">$1</span>
                     <span class="item-ref">REF</span>
                 </div>
             </div>
@@ -1928,38 +1928,38 @@
 
                     <h3 class="extras-title" style="margin-top: 20px;">Potencia tu Promo</h3>
                     <div class="extras-grid">
-                        <div class="extra-card promo-burguer-card" id="promo-combo-option">
-                            <div class="extra-info-text">
-                                <span class="extra-name">Papitas</span> <span class="extra-cost">+$2.00</span>
-                            </div>
-                            <div class="promo-toggle-switch">
-                                <span class="promo-switch-indicator"></span>
-                                <span class="extra-qty-val hidden">NO</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Selector de Sabor de Bombita (Promo) - DESHABILITADO -->
-                    <div id="promo-bombita-flavor-container" class="promo-bombita-container hidden" style="display: none !important;">
-                        <h4 class="promo-flavor-title">Sabor de tu Bombita</h4>
-                        <div class="promo-flavor-grid" id="promo-flavor-options">
-                            <button type="button" class="promo-flavor-btn hidden" data-flavor="Coca-Cola Bombita" style="display: none !important;">
-                                <span class="flavor-dot red"></span>
-                                <span class="flavor-name">Coca-Cola</span>
-                            </button>
-                            <button type="button" class="promo-flavor-btn hidden" data-flavor="Coca-Cola Bombita Light" style="display: none !important;">
-                                <span class="flavor-dot silver"></span>
-                                <span class="flavor-name">Light</span>
-                            </button>
-                            <button type="button" class="promo-flavor-btn hidden" data-flavor="Bombita Naranja" style="display: none !important;">
-                                <span class="flavor-dot orange"></span>
-                                <span class="flavor-name">Naranja</span>
-                            </button>
-                            <button type="button" class="promo-flavor-btn hidden" data-flavor="Bombita Uva" style="display: none !important;">
-                                <span class="flavor-dot purple"></span>
-                                <span class="flavor-name">Uva</span>
-                            </button>
-                        </div>
+                        <div class="extra-card promo-burguer-card" id="promo-combo-option">
+                            <div class="extra-info-text">
+                                <span class="extra-name">Papitas + Bombita</span> <span class="extra-cost">+$2.00</span>
+                            </div>
+                            <div class="promo-toggle-switch">
+                                <span class="promo-switch-indicator"></span>
+                                <span class="extra-qty-val hidden">NO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selector de Sabor de Bombita (Promo) -->
+                    <div id="promo-bombita-flavor-container" class="promo-bombita-container hidden">
+                        <h4 class="promo-flavor-title">Sabor de tu Bombita</h4>
+                        <div class="promo-flavor-grid" id="promo-flavor-options">
+                            <button type="button" class="promo-flavor-btn active" data-flavor="Coca-Cola Bombita">
+                                <span class="flavor-dot red"></span>
+                                <span class="flavor-name">Coca-Cola</span>
+                            </button>
+                            <button type="button" class="promo-flavor-btn hidden" data-flavor="Coca-Cola Bombita Light" style="display: none !important;">
+                                <span class="flavor-dot silver"></span>
+                                <span class="flavor-name">Light</span>
+                            </button>
+                            <button type="button" class="promo-flavor-btn" data-flavor="Bombita Naranja">
+                                <span class="flavor-dot orange"></span>
+                                <span class="flavor-name">Naranja</span>
+                            </button>
+                            <button type="button" class="promo-flavor-btn hidden" data-flavor="Bombita Uva" style="display: none !important;">
+                                <span class="flavor-dot purple"></span>
+                                <span class="flavor-name">Uva</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -2574,7 +2574,7 @@
 
 
     <!-- Carga de lógica -->
-    <script src="app.js?v=2.5"></script>
+    <script src="app.js?v=2.6"></script>
     <script src="stories.js"></script>
 </body>
 
