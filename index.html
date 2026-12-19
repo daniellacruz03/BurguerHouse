@@ -73,7 +73,8 @@
 
     <link rel="preload" href="images/logobh.webp" as="image">
     <link rel="preload" href="images/promolunesmiercoles.webp" as="image">
-    <link rel="preload" href="images/promopapa.webp" as="image">
+    <link rel="preload" href="images/promopapa.webp" as="image">
+    <link rel="preload" href="images/promo-tequenos-pan-jamon.webp" as="image">
     <!-- Optimización de fuentes: Preconectar y cargar vía link es más rápido que @import -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -819,6 +820,21 @@
 
         <section id="servicios"
             class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:max-w-6xl lg:mx-auto">
+            <div class="menu-item" id="item-tequenos-pan-jamon">
+                <img src="images/tequenos-pan-jamon.webp" class="item-img-bg ajuste-subir" alt="Tequeños de Pan de Jamón" decoding="async"
+                    loading="lazy" width="800" height="727">
+                <div class="item-info-split">
+                    <div class="item-info">
+                        <span class="badge-new">NUEVO</span>
+                        <span class="item-name">Tequeños de Pan de Jamón</span>
+                        <p class="item-desc">5 deliciosos tequeños rellenos de jamón, pasas y aceitunas, una versión atrevida del clásico pan de jamón.</p>
+                    </div>
+                    <div class="item-price-wrapper" data-img-src="images/tequenos-pan-jamon.webp">
+                        <span class="item-price">$6,50</span>
+                        <span class="item-ref">REF</span>
+                    </div>
+                </div>
+            </div>
             <div class="menu-item" id="item-house-lunch-pollo">
                 <img src="images/houselunchpollo.webp" class="item-img-bg" style="aspect-ratio: 16/9 !important; object-fit: cover !important; object-position: center 80% !important; width: 100% !important; max-height: 200px !important;" alt="House Lunch Pollo" decoding="async"
                     loading="lazy">
@@ -1885,6 +1901,19 @@
         </div>
     </div>
 
+    <!-- Modal Promo Tequeños de Pan de Jamón -->
+    <div id="modal-promo-tequenos" class="modal">
+        <div class="modal-content promo-modal-content">
+            <button class="close-promo" id="btn-close-promo-tequenos">&times;</button>
+            <div class="promo-img-container">
+                <img src="images/promo-tequenos-pan-jamon.webp" alt="Tequeños de Pan de Jamón" decoding="async">
+                <button id="btn-promo-tequenos-ordenar" class="btn-promo-premium">
+                    ¡ORDENAR AHORA!
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal de Selección de Promo -->
     <div id="modal-promo-selection" class="modal">
         <div class="modal-content">
@@ -2574,7 +2603,7 @@
 
 
     <!-- Carga de lógica -->
-    <script src="app.js?v=2.6"></script>
+    <script src="app.js?v=2.7"></script>
     <script src="stories.js"></script>
 </body>
 

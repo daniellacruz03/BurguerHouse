@@ -273,7 +273,7 @@ function bhTrackPurchase(order, done) {
         { name: 'Papitas + Bombita', price: CONFIG.PROMO_COMBO_EXTRA, type: 'cost', applies: c => c.nameLower.includes('promo') && !c.esCombo },
 
         // INGREDIENTES BASE (Interruptores SÍ/NO) -> APLICAN ESTRICTAMENTE LEYENDO LA DESCRIPCIÓN O COMBOS
-        { name: 'Pan', type: 'toggle', applies: c => (c.descLower.includes('pan') && !c.esCombo) || c.esCombo, default: () => 'SÍ' },
+        { name: 'Pan', type: 'toggle', applies: c => (c.descLower.includes('pan') && !c.nameLower.includes('teque') && !c.esCombo) || c.esCombo, default: () => 'SÍ' },
         { name: 'Carne', type: 'toggle', applies: c => (c.descLower.includes('carne') && !c.esCombo) || c.esCombo, default: () => 'SÍ' },
         { name: 'Pollo Crispy', type: 'toggle', applies: c => (c.descLower.includes('pollo crispy') || c.descLower.includes('pechuga crispy')) && !c.isNuggets && !c.esCombo, default: () => 'SÍ' },
         { name: 'Pollo a la plancha', type: 'toggle', applies: c => c.descLower.includes('pollo') && !c.descLower.includes('pollo crispy') && !c.descLower.includes('pechuga crispy') && !c.isNuggets && !c.esCombo, default: () => 'SÍ' },
@@ -386,8 +386,17 @@ function bhTrackPurchase(order, done) {
 
     function verificarYMostrarPromo() {
         const promoModal = document.getElementById('modal-promo-lunes-miercoles');
+        const tequenosModal = document.getElementById('modal-promo-tequenos');
+        if (tequenosModal?.classList.contains('active')) return;
         if (!promoModal || !isPromoWindowActive()) return;
         promoModal.classList.add('active');
+        lockBodyScroll(true);
+    }
+
+    function verificarYMostrarPromoTequenos() {
+        const tequenosModal = document.getElementById('modal-promo-tequenos');
+        if (!tequenosModal) return;
+        tequenosModal.classList.add('active');
         lockBodyScroll(true);
     }
 
@@ -439,7 +448,8 @@ function bhTrackPurchase(order, done) {
                 stickyNav?.classList.add('mostrar-menu');
                 document.getElementById('cart-floating-btn')?.classList.remove('cart-btn-hidden');
 
-                // Mostrar modal de promos después de 3s para todos los usuarios
+                // Mostrar modal de lanzamiento Tequeños de Pan de Jamón (y promos si aplica)
+                setTimeout(verificarYMostrarPromoTequenos, 2500);
                 setTimeout(verificarYMostrarPromo, 3000);
                 setTimeout(verificarYMostrarPromoPapa, 3000);
 
@@ -591,6 +601,32 @@ function bhTrackPurchase(order, done) {
         document.getElementById('btn-close-promo-papa')?.addEventListener('click', () => {
             document.getElementById('modal-promo-papa')?.classList.remove('active');
             lockBodyScroll(false);
+        });
+
+        const modalPromoTequenos = document.getElementById('modal-promo-tequenos');
+        document.getElementById('btn-close-promo-tequenos')?.addEventListener('click', () => {
+            modalPromoTequenos?.classList.remove('active');
+            lockBodyScroll(false);
+        });
+
+        modalPromoTequenos?.addEventListener('click', (e) => {
+            if (e.target === modalPromoTequenos) {
+                modalPromoTequenos.classList.remove('active');
+                lockBodyScroll(false);
+            }
+        });
+
+        document.getElementById('btn-promo-tequenos-ordenar')?.addEventListener('click', () => {
+            modalPromoTequenos?.classList.remove('active');
+            lockBodyScroll(false);
+
+            const serviciosBtn = document.querySelector('.category-btn[data-category="servicios"]');
+            if (serviciosBtn) serviciosBtn.click();
+
+            const tequenosCard = document.getElementById('item-tequenos-pan-jamon');
+            if (tequenosCard) {
+                setTimeout(() => tequenosCard.click(), 120);
+            }
         });
 
         document.getElementById('btn-promo-ordenar')?.addEventListener('click', () => {
